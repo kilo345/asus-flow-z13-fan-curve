@@ -7,7 +7,7 @@ daemon owns the curve.
 
 ## Why
 
-At idle the fans never dropped below about 30-40%, so the laptop was always audible, but under load it still got hot before the fans caught up. I wanted it near silent when idle and cooling harder sooner when it's working.
+At idle the fans never dropped below about 30-40%, so the laptop was always audible, but under load it still got hot before the fans caught up. I wanted it near silent when idle and cooling harder sooner when it's working. I worked out the new curve with an AI coding assistant and checked the temperatures and fan speeds on the laptop.
 
 ## What was changed
 
@@ -65,3 +65,7 @@ done
   (`pwm1_enable`/`pwm2_enable` = 2) after `systemctl restart asusd`.
 - Backup of the previous config: `/etc/asusd/fan_curves.ron.bak`.
 - The `Quiet` and `Balanced` profiles (used on battery) still use stock curves.
+
+---
+
+Built with help from an AI coding assistant.
