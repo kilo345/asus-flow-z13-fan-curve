@@ -54,15 +54,18 @@ sudo install -m 644 fan_curves.ron /etc/asusd/fan_curves.ron
 sudo systemctl restart asusd
 
 # verify the EC picked it up
-for f in /sys/class/hwmon/hwmon11/pwm[12]_auto_point*; do
+# (the hwmon number changes between boots, so find it by name)
+hw=$(grep -l '^asus_custom_fan_curve$' /sys/class/hwmon/hwmon*/name | xargs dirname)
+for f in "$hw"/pwm[12]_auto_point*; do
   printf "%-26s = %s\n" "$(basename "$f")" "$(cat "$f")"
 done
 ```
 
 ## Notes
 
-- Verified live: `hwmon11` matched the new curve and fans stayed in auto mode
-  (`pwm1_enable`/`pwm2_enable` = 2) after `systemctl restart asusd`.
+- Verified live: the `asus_custom_fan_curve` hwmon device matched the new curve
+  and fans stayed in auto mode (`pwm1_enable`/`pwm2_enable` = 2) after
+  `systemctl restart asusd`.
 - Backup of the previous config: `/etc/asusd/fan_curves.ron.bak`.
 - The `Quiet` and `Balanced` profiles (used on battery) still use stock curves.
 
